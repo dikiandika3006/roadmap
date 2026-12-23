@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use App\Support\ApkStore;
+use App\Support\DeployInfo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
@@ -13,6 +14,7 @@ Route::get('/', fn () => view('app', ['boot' => [
     'googleClientId' => config('services.google.client_ids')[0] ?? '',
     'apk' => ApkStore::summary(),
     'unduh' => url('/unduh'),
+    'deploy' => DeployInfo::get(),
 ]]));
 
 // Halaman unduh aplikasi Android, tanpa login: https://roadmap.djitu.id/unduh

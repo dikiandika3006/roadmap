@@ -538,8 +538,15 @@
     function shell(v) {
         const body = { home: homeScreen, add: addScreen, split: splitScreen, progress: progressScreen, app: accountScreen }[S.tab](v);
         return `<div class="shell"><nav class="nav" aria-label="Menu"><div class="brand"><img src="${CFG.assets}/logo.svg" alt="" width="32" height="32">Roadmap</div>${TABS.map(([t, label, icon, route]) =>
-            `<button class="${S.tab === t ? 'on' : ''}" data-act="go" data-arg="${route}"${S.tab === t ? ' aria-current="page"' : ''}><span class="pill">${ic(icon)}</span>${label}</button>`).join('')}</nav>
+            `<button class="${S.tab === t ? 'on' : ''}" data-act="go" data-arg="${route}"${S.tab === t ? ' aria-current="page"' : ''}><span class="pill">${ic(icon)}</span>${label}</button>`).join('')}${deployInfo()}</nav>
             <main class="content ${S.tab === 'home' ? 'gap16' : ''}">${body}</main></div>${snackHtml()}${sheetHtml(v)}`;
+    }
+
+    function deployInfo() {
+        const d = CFG.deploy;
+        if (!d) return '';
+        const t = new Date(d.time).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        return `<div class="deploy t-small muted" title="Kode terakhir di-deploy ke server">Deploy terakhir<br>${esc(t)}${d.commit ? ` · ${esc(d.commit)}` : ''}</div>`;
     }
 
     function syncStatus() {

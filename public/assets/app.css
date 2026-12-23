@@ -58,7 +58,7 @@ svg.i.xs { width: 14px; height: 14px; }
 .nav .pill { width: 56px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
 .nav button.on { color: var(--blue); font-weight: 700; }
 .nav button.on .pill { background: var(--blue-soft); }
-.nav .brand { display: none; }
+.nav .brand, .nav .deploy { display: none; }
 
 @media (min-width: 900px) {
     .shell { flex-direction: row; }
@@ -71,6 +71,7 @@ svg.i.xs { width: 14px; height: 14px; }
     .nav button.on { background: var(--blue-soft); }
     .nav button.on .pill { background: none; }
     .nav .pill { width: 36px; }
+    .nav .deploy { display: block; margin-top: auto; padding: 12px; line-height: 18px; }
     .content { padding: 24px 32px 48px; }
     .page { padding-top: 24px; }
 }

@@ -1,10 +1,10 @@
 # Deploy Roadmap ke Hostinger
 
-Alamat akhir: **https://roadmap.djitu.co.id**
-Satu repo ini berisi website dan API sekaligus. Aplikasi Android (repo `roadmapandroid`) memanggil `https://roadmap.djitu.co.id/api/...`.
+Alamat akhir: **https://roadmap.djitu.id**
+Satu repo ini berisi website dan API sekaligus. Aplikasi Android (repo `roadmapandroid`) memanggil `https://roadmap.djitu.id/api/...`.
 
 ## 1. Subdomain
-hPanel → **Domains → Subdomains** → buat `roadmap` untuk domain `djitu.co.id`.
+hPanel → **Domains → Subdomains** → buat `roadmap` untuk domain `djitu.id`.
 Catat foldernya, biasanya `public_html/roadmap`. Folder itu harus **kosong** sebelum langkah 3.
 
 ## 2. Database
@@ -28,7 +28,7 @@ APP_NAME=Roadmap
 APP_ENV=production
 APP_KEY=ISI_APP_KEY
 APP_DEBUG=false
-APP_URL=https://roadmap.djitu.co.id
+APP_URL=https://roadmap.djitu.id
 APP_LOCALE=id
 
 LOG_CHANNEL=single
@@ -46,7 +46,7 @@ CACHE_STORE=database
 QUEUE_CONNECTION=sync
 
 MAIL_MAILER=log
-MAIL_FROM_ADDRESS="noreply@djitu.co.id"
+MAIL_FROM_ADDRESS="noreply@djitu.id"
 MAIL_FROM_NAME="Roadmap"
 
 GOOGLE_CLIENT_ID=987405571378-jdc4sqt2s3bp2m3hhal9u9ic10m1pcr5.apps.googleusercontent.com
@@ -56,25 +56,25 @@ GOOGLE_CLIENT_ID=987405571378-jdc4sqt2s3bp2m3hhal9u9ic10m1pcr5.apps.googleuserco
 
 ## 5. Versi PHP dan SSL
 - hPanel → **Advanced → PHP Configuration** → pilih **PHP 8.3** atau lebih baru.
-- hPanel → **Security → SSL** → pastikan SSL aktif untuk `roadmap.djitu.co.id` (aplikasi Android hanya mau HTTPS).
+- hPanel → **Security → SSL** → pastikan SSL aktif untuk `roadmap.djitu.id` (aplikasi Android hanya mau HTTPS).
 
 ## 6. Cek
-- Buka https://roadmap.djitu.co.id → muncul halaman masuk Roadmap.
+- Buka https://roadmap.djitu.id → muncul halaman masuk Roadmap.
 - Daftar akun → isi rencana tampil → catat satu transaksi → buka aplikasi Android, masuk dengan akun yang sama → catatan ikut muncul.
 
 ## Login Google (opsional)
 Google Cloud Console → **APIs & Services → Credentials** → Client ID tipe *Web application* yang dipakai di atas →
-**Authorized JavaScript origins** → tambahkan `https://roadmap.djitu.co.id`. Tanpa ini tombol Google di website gagal; di Android tetap jalan.
+**Authorized JavaScript origins** → tambahkan `https://roadmap.djitu.id`. Tanpa ini tombol Google di website gagal; di Android tetap jalan.
 
 ## Email lupa password (opsional, bisa menyusul)
-hPanel → **Emails** → buat `noreply@djitu.co.id`, lalu ubah di `.env`:
+hPanel → **Emails** → buat `noreply@djitu.id`, lalu ubah di `.env`:
 
 ```
 MAIL_MAILER=smtp
 MAIL_HOST=smtp.hostinger.com
 MAIL_PORT=465
 MAIL_SCHEME=smtps
-MAIL_USERNAME=noreply@djitu.co.id
+MAIL_USERNAME=noreply@djitu.id
 MAIL_PASSWORD=ISI_PASSWORD_EMAIL
 ```
 

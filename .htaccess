@@ -1,4 +1,4 @@
-# Repo ini di-deploy langsung ke folder subdomain roadmap.djitu.co.id (Hostinger Git, tanpa SSH).
+# Repo ini di-deploy langsung ke folder subdomain roadmap.djitu.id (Hostinger Git, tanpa SSH).
 # File di public/ (css, js, font, apk) dilayani langsung; selain itu semua ke index.php.
 # .env, vendor, storage, dll. tidak bisa dibuka dari browser.
 

@@ -507,7 +507,7 @@
             ${S.loginInfo ? `<div class="blue">${esc(S.loginInfo)}</div>` : ''}
             <button class="btn" type="submit"${attr('disabled', !!S.busy)}>${S.busy ? 'Memeriksa...' : reg ? 'Daftar' : 'Masuk'}</button>
             ${reg ? '' : `<button type="button" class="btn-text center" data-act="forgot"${attr('disabled', !!S.busy)}>Lupa atau belum punya password?</button>`}
-            ${CFG.apk ? `<a class="btn-text center" href="${esc(CFG.apk.url)}" style="text-decoration:none">Unduh aplikasi Android ${esc(CFG.apk.version)}</a>` : ''}
+            ${CFG.apk ? `<a class="btn outline" href="${esc(CFG.unduh)}" style="text-decoration:none">${ic('download', 'sm')}Unduh aplikasi Android ${esc(CFG.apk.version)}</a>` : ''}
         </form>`;
     }
 
@@ -1092,7 +1092,7 @@
             ${panel(`<div class="row gap12">${tile('user', V('blue-soft'), V('blue'))}<div class="grow col"><span class="t-strong">${esc(u.name || 'Akun Roadmap')}</span><span class="t-small muted">${esc(u.email || '')}${u.username ? ' · @' + esc(u.username) : ''}</span></div></div>`)}
             ${panel(`<h2 class="t-head">Sinkron</h2>${syncStatus()}<span class="t-small muted">${pending ? `${pending} perubahan menunggu dikirim.` : 'Semua catatan sudah tersimpan di server.'} Data ini sama dengan yang ada di aplikasi Android.</span>
                 <button class="btn soft" data-act="syncNow"${attr('disabled', S.syncing)}>${ic('refresh', 'sm')}Sinkronkan sekarang</button>`)}
-            ${CFG.apk ? panel(`<h2 class="t-head">Aplikasi Android</h2><span class="t-small muted">Versi ${esc(CFG.apk.version)}. Pasang di HP Android, lalu masuk dengan akun yang sama.</span><a class="btn soft" style="text-decoration:none" href="${esc(CFG.apk.url)}">${ic('download', 'sm')}Unduh APK</a>`) : ''}
+            ${CFG.apk ? panel(`<h2 class="t-head">Aplikasi Android</h2><span class="t-small muted">Versi ${esc(CFG.apk.version)}. Pasang di HP Android, lalu masuk dengan akun yang sama.</span><a class="btn soft" style="text-decoration:none" href="${esc(CFG.apk.url)}" download>${ic('download', 'sm')}Unduh APK</a><span class="t-small muted">Untuk HP lain, buka ${esc(CFG.unduh.replace(/^https?:\/\//, ''))} di browser HP.</span>`) : ''}
             ${panel(`<button class="row gap12 red t-strong" style="padding:6px 0" data-act="logout">${ic('logout', 'sm')}Keluar dari akun</button>`)}`;
     }
 

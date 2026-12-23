@@ -1,9 +1,9 @@
 {
-    "version_code":  3,
-    "version_name":  "1.2.0",
-    "url":  "Roadmap-1.2.0.apk",
+    "version_code":  4,
+    "version_name":  "1.2.1",
+    "url":  "Roadmap-1.2.1.apk",
     "size":  1995213,
-    "sha256":  "d550288c18ef78a40785793dae7e85edb7b6caea05788f3df824107dd0e84a78",
-    "notes":  "",
+    "sha256":  "3b4b86ea9be5dcfa4e2d6881e3d908e28e08e0600a887dcd3ae99c00849089e8",
+    "notes":  "Alamat server Roadmap sendiri (roadmap.djitu.id). Akun sama dengan website.",
     "mandatory":  false
 }

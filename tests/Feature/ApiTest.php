@@ -96,4 +96,10 @@ class ApiTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('Roadmap')->assertSee('assets/app.js', false);
     }
+
+    public function test_download_page(): void
+    {
+        $this->get('/unduh')->assertOk()->assertSee('Unduh APK versi', false)->assertSee('apk/Roadmap-', false);
+        $this->get('/unduh/apk')->assertRedirectContains('/apk/Roadmap-');
+    }
 }

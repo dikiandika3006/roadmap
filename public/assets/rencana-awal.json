@@ -1,0 +1,18 @@
+{
+  "start": "2027-01",
+  "house1": 3100000, "house2": 3900000, "house_float": "2027-07", "house_end": "2032-06",
+  "car": 10000000, "car_end": "2027-11",
+  "living": 4000000, "living_infl": 0.04,
+  "school": 1500000, "school_from": "2027-07", "school_infl": 0.07,
+  "card": 100000000, "card_rate": 0.007, "card_light": 3000000, "card_months": 24,
+  "emergency_months": 6, "fire_min": 1000000000, "fire_full": 1500000000,
+  "return_rate": 0.063, "saving_rate": 0.03,
+  "schools": [
+    {"name": "DPP SD & TK", "amount": 12000000, "from": "2027-01", "pay": "2027-06"},
+    {"name": "SD anak ke-2", "amount": 10000000, "from": "2028-01", "pay": "2029-07"},
+    {"name": "SMP anak ke-1", "amount": 10000000, "from": "2031-07", "pay": "2033-07"},
+    {"name": "SMP anak ke-2", "amount": 10000000, "from": "2033-07", "pay": "2035-07"},
+    {"name": "SMA anak ke-1", "amount": 12000000, "from": "2034-07", "pay": "2036-07"}
+  ],
+  "income": [23000000, 21000000, 22000000, 23000000, 24000000, 25000000, 26000000, 27000000, 28000000, 29000000]
+}

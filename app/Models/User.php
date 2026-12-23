@@ -31,6 +31,11 @@ class User extends Authenticatable
         return $this->hasMany(SyncRecord::class);
     }
 
+    public function isAdmin(): bool
+    {
+        return in_array(strtolower((string) $this->email), config('roadmap.admins', []), true);
+    }
+
     /** Bentuk profil yang dikirim ke aplikasi. */
     public function toProfile(): array
     {
@@ -40,6 +45,7 @@ class User extends Authenticatable
             'username' => $this->username,
             'email' => $this->email,
             'google' => $this->google_id !== null,
+            'admin' => $this->isAdmin(),
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }

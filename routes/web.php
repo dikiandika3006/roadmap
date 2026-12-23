@@ -1,45 +1,41 @@
 <?php
 
 use App\Models\User;
+use App\Support\ApkStore;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
-
-if (! function_exists('roadmap_apk')) {
-/** APK terbaru dari public/apk/versi.json (null bila belum ada). */
-function roadmap_apk(): ?array
-{
-    $json = is_file(public_path('apk/versi.json')) ? json_decode((string) file_get_contents(public_path('apk/versi.json')), true) : null;
-    $file = is_array($json) ? basename((string) ($json['url'] ?? '')) : '';
-    if ($file === '' || ! is_file(public_path('apk/'.$file))) {
-        return null;
-    }
-
-    return [
-        'version' => (string) ($json['version_name'] ?? ''),
-        'url' => asset('apk/'.$file),
-        'size' => round(filesize(public_path('apk/'.$file)) / 1048576, 1),
-        'notes' => (string) ($json['notes'] ?? ''),
-    ];
-}
-}
 
 // Website Roadmap: satu halaman, data diambil lewat /api seperti aplikasi Android.
 Route::get('/', fn () => view('app', ['boot' => [
     'api' => url('/api'),
     'assets' => asset('assets'),
     'googleClientId' => config('services.google.client_ids')[0] ?? '',
-    'apk' => roadmap_apk(),
+    'apk' => ApkStore::summary(),
     'unduh' => url('/unduh'),
 ]]));
 
 // Halaman unduh aplikasi Android, tanpa login: https://roadmap.djitu.id/unduh
-Route::get('/unduh', fn () => view('unduh', ['apk' => roadmap_apk()]));
+Route::get('/unduh', fn () => view('unduh', ['apk' => ApkStore::summary()]));
 Route::get('/unduh/apk', function () {
-    $apk = roadmap_apk();
+    $apk = ApkStore::summary();
     abort_if(! $apk, 404);
 
     return redirect($apk['url']);
+});
+
+// APK untuk unduh dan update otomatis aplikasi (dibaca Android dari /apk/versi.json).
+Route::get('/apk/versi.json', function () {
+    $v = ApkStore::current();
+    abort_if(! $v, 404);
+    unset($v['uploaded_at']);
+
+    return response()->json($v, 200, ['Cache-Control' => 'no-cache'], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+});
+Route::get('/apk/{file}', function (string $file) {
+    abort_unless(preg_match('/^[0-9A-Za-z._-]+\.apk$/', $file) && is_file(ApkStore::path($file)), 404);
+
+    return response()->download(ApkStore::path($file), $file, ['Content-Type' => 'application/vnd.android.package-archive']);
 });
 
 // Halaman reset password dari tautan email "lupa password".

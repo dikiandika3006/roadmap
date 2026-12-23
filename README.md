@@ -6,7 +6,7 @@ Jalan sepuluh tahun ke bebas finansial. Laravel 13, tanpa build frontend.
 - API untuk website dan aplikasi Android ([roadmapandroid](https://github.com/dikiandika3006/roadmapandroid)): `routes/api.php`
   - `POST /api/register`, `/api/login`, `/api/login/google`, `/api/forgot-password`
   - `POST /api/sync` (offline-first, entitas `rm_config`, `rm_entry`, `rm_balance`), `/api/logout`, `GET/PUT /api/me`
-- APK untuk diunduh dan update otomatis: `public/apk/` (`versi.json` + APK).
+- APK: diunggah admin lewat website (menu Akun), disimpan di `storage/app/apk`, dilayani di `/apk/versi.json` dan halaman unduh `/unduh`.
 
 ## Lokal (Laragon)
 

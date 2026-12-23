@@ -1093,7 +1093,22 @@
             ${panel(`<h2 class="t-head">Sinkron</h2>${syncStatus()}<span class="t-small muted">${pending ? `${pending} perubahan menunggu dikirim.` : 'Semua catatan sudah tersimpan di server.'} Data ini sama dengan yang ada di aplikasi Android.</span>
                 <button class="btn soft" data-act="syncNow"${attr('disabled', S.syncing)}>${ic('refresh', 'sm')}Sinkronkan sekarang</button>`)}
             ${CFG.apk ? panel(`<h2 class="t-head">Aplikasi Android</h2><span class="t-small muted">Versi ${esc(CFG.apk.version)}. Pasang di HP Android, lalu masuk dengan akun yang sama.</span><a class="btn soft" style="text-decoration:none" href="${esc(CFG.apk.url)}" download>${ic('download', 'sm')}Unduh APK</a><span class="t-small muted">Untuk HP lain, buka ${esc(CFG.unduh.replace(/^https?:\/\//, ''))} di browser HP.</span>`) : ''}
+            ${u.admin ? apkUpload() : ''}
             ${panel(`<button class="row gap12 red t-strong" style="padding:6px 0" data-act="logout">${ic('logout', 'sm')}Keluar dari akun</button>`)}`;
+    }
+
+    /** Khusus admin (ADMIN_EMAILS di .env server): unggah APK baru; versi dibaca server dari file. */
+    function apkUpload() {
+        const m = S.apkMsg;
+        return panel(`<h2 class="t-head">Upload APK baru</h2>
+            <span class="t-small muted">Pilih file APK hasil build (folder roadmapandroid\\rilis). Versi dibaca otomatis dari file. Setelah diunggah, halaman unduh langsung memakai versi ini dan HP yang sudah terpasang Roadmap ditawari update.</span>
+            <form data-sub="apk" class="col gap12" novalidate>
+                <input type="file" id="apk-file" class="input" style="font-size:14px;font-weight:500" accept=".apk,application/vnd.android.package-archive">
+                <div class="field"><label for="apk-notes">Catatan rilis (opsional)</label><input id="apk-notes" class="input" maxlength="1000" placeholder="Mis. perbaikan tampilan Bagi uang" data-in="apkNotes" value="${esc(S.apkNotes || '')}"></div>
+                <label class="row gap6 t-small"><input type="checkbox" id="apk-mandatory"> Wajib update (aplikasi lama diminta memperbarui)</label>
+                ${m ? `<span class="${m.err ? 'red' : 'teal t-strong'}">${esc(m.text)}</span>` : ''}
+                <button class="btn" id="apk-btn" type="submit">${ic('download', 'sm')}Upload APK</button>
+            </form>`);
     }
 
     // ---------- lembar & dialog ----------
@@ -1154,7 +1169,7 @@
 
     // Saat sinkron berjalan, jangan ganggu isian yang sedang diketik di layar rencana atau lembar.
     function softRender() {
-        if (S.page === 'settings' || S.page === 'fire' || S.sheet) return;
+        if (S.page === 'settings' || S.page === 'fire' || S.sheet || document.getElementById('apk-file')?.files.length) return;
         render();
     }
 
@@ -1295,6 +1310,7 @@
     // Isian: dipanggil tiap ketikan.
     const IN = {
         login: (val, el) => { S.login[el.dataset.arg] = val; },
+        apkNotes: val => { S.apkNotes = val; },
         rupiah(val, el) {
             const d = digitsOf(val);
             const [where, key] = el.dataset.arg.split(':');
@@ -1339,6 +1355,34 @@
     };
 
     const SUB = {
+        apk() {
+            const file = document.getElementById('apk-file').files[0];
+            if (!file) { S.apkMsg = { err: true, text: 'Pilih file APK dulu.' }; render(); return; }
+            const fd = new FormData();
+            fd.append('apk', file);
+            fd.append('notes', S.apkNotes || '');
+            fd.append('mandatory', document.getElementById('apk-mandatory').checked ? '1' : '0');
+            const b = document.getElementById('apk-btn');
+            b.disabled = true; b.textContent = 'Mengunggah 0%';
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', CFG.api + '/apk');
+            xhr.setRequestHeader('Accept', 'application/json');
+            xhr.setRequestHeader('Authorization', 'Bearer ' + db.token);
+            xhr.upload.onprogress = e => { if (e.lengthComputable) b.textContent = `Mengunggah ${Math.round((e.loaded * 100) / e.total)}%`; };
+            xhr.onload = () => {
+                let j = {};
+                try { j = JSON.parse(xhr.responseText); } catch { /* bukan JSON */ }
+                if (xhr.status === 201 && j.apk) {
+                    CFG.apk = j.apk; S.apkNotes = '';
+                    S.apkMsg = { text: `Versi ${j.apk.version} sudah online. Unduh di ${CFG.unduh.replace(/^https?:\/\//, '')}` };
+                } else {
+                    S.apkMsg = { err: true, text: (j.errors && Object.values(j.errors)[0]?.[0]) || j.message || (xhr.status === 413 ? 'File terlalu besar untuk server.' : `Upload gagal (${xhr.status}).`) };
+                }
+                render();
+            };
+            xhr.onerror = () => { S.apkMsg = { err: true, text: 'Upload gagal. Periksa koneksi internet.' }; render(); };
+            xhr.send(fd);
+        },
         async login() {
             const L = S.login;
             if (!(L.login_id || '').trim() || !L.password) { S.loginError = 'Isi username/email dan password.'; render(); return; }

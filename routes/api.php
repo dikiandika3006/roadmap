@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ApkController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\SyncController;
 use Illuminate\Support\Facades\Route;
@@ -18,4 +19,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/me/password', [AuthController::class, 'updatePassword']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/sync', [SyncController::class, 'sync'])->middleware('throttle:60,1');
+    Route::post('/apk', [ApkController::class, 'store'])->middleware('throttle:10,1');
 });

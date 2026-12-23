@@ -50,6 +50,9 @@ MAIL_FROM_ADDRESS="noreply@djitu.id"
 MAIL_FROM_NAME="Roadmap"
 
 GOOGLE_CLIENT_ID=987405571378-jdc4sqt2s3bp2m3hhal9u9ic10m1pcr5.apps.googleusercontent.com
+
+# Email akun Anda di website; hanya akun ini yang melihat menu Upload APK
+ADMIN_EMAILS=ISI_EMAIL_ANDA
 ```
 
 `APP_KEY`: jalankan `php artisan key:generate --show` di laptop (folder `C:\laragon\www\roadmap`) lalu salin hasilnya (diawali `base64:`). Jangan pakai kunci dari `.env` lokal.
@@ -80,5 +83,7 @@ MAIL_PASSWORD=ISI_PASSWORD_EMAIL
 
 ## Rilis APK baru
 1. Di `roadmapandroid`: naikkan `versionCode`/`versionName` di `app/build.gradle.kts`, klik dua kali `buat-apk-roadmap.bat`.
-2. Salin isi folder `roadmapandroid/rilis` (APK + `versi.json`) ke `roadmap/public/apk/`, hapus APK lama, commit, push.
-   Website menampilkan tombol unduh versi baru dan aplikasi di HP menawarkan update.
+2. Buka https://roadmap.djitu.id → masuk dengan akun admin → menu **Akun** → **Upload APK baru** → pilih `roadmapandroid\rilis\Roadmap-x.y.z.apk` → **Upload APK**.
+   Versi dibaca otomatis dari file. Halaman https://roadmap.djitu.id/unduh langsung memakai APK baru, dan HP yang sudah terpasang Roadmap ditawari update.
+
+APK disimpan di `storage/app/apk` di server (tidak ikut Git), jadi deploy kode tidak menghapusnya.

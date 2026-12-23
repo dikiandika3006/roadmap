@@ -1,5 +1,5 @@
 # Repo ini di-deploy langsung ke folder subdomain roadmap.djitu.id (Hostinger Git, tanpa SSH).
-# File di public/ (css, js, font, apk) dilayani langsung; selain itu semua ke index.php.
+# File di public/ (css, js, font) dilayani langsung; selain itu (termasuk /apk dari storage) ke index.php.
 # .env, vendor, storage, dll. tidak bisa dibuka dari browser.
 
 Options -Indexes -MultiViews
@@ -15,7 +15,7 @@ Options -Indexes -MultiViews
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    RewriteCond %{REQUEST_URI} ^/(assets|fonts|apk)/
+    RewriteCond %{REQUEST_URI} ^/(assets|fonts)/
     RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f
     RewriteRule ^ public%{REQUEST_URI} [L]
 

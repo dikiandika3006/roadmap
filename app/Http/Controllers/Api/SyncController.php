@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
  */
 class SyncController extends Controller
 {
-    public const ENTITIES = ['rm_config', 'rm_entry', 'rm_balance'];
+    public const ENTITIES = ['rm_config', 'rm_entry', 'rm_balance', 'rm_pos', 'rm_pos_txn'];
 
     private const PULL_LIMIT = 1000;
 

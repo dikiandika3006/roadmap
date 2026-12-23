@@ -96,4 +96,17 @@ class ApiTest extends TestCase
     {
         $this->get('/')->assertOk()->assertSee('Roadmap')->assertSee('assets/app.js', false);
     }
+
+    public function test_pos_menu_assets_and_pos_entities_sync(): void
+    {
+        $this->get('/')->assertOk()->assertSee('assets/pos.js', false)->assertSee('assets/pos.css', false);
+
+        $t = $this->register()['token'];
+        $res = $this->withToken($t)->postJson('/api/sync', ['cursor' => 0, 'changes' => [
+            ['entity' => 'rm_pos', 'id' => 'p1', 'updated_at' => 1, 'deleted_at' => null, 'data' => ['name' => 'Belanja', 'type' => 'bulanan', 'amount' => 4000000]],
+            ['entity' => 'rm_pos_txn', 'id' => 't1', 'updated_at' => 2, 'deleted_at' => null, 'data' => ['pos' => 'p1', 'kind' => 'setor', 'amount' => 4000000, 'date' => '2027-01-05']],
+        ]])->assertOk()->json();
+        $this->assertSame(2, $res['accepted']);
+        $this->assertEqualsCanonicalizing(['rm_pos', 'rm_pos_txn'], array_column($res['changes'], 'entity'));
+    }
 }

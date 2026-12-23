@@ -375,7 +375,9 @@
 
     function applyHash() {
         const prev = S.page;
-        const [kind, name] = ROUTES[location.hash.replace(/^#\/?/, '')] || ROUTES[''];
+        const key = location.hash.replace(/^#\/?/, '');
+        // Menu Pos (pos.js) punya sub-halaman sendiri: #/pos, #/pos/alokasi, #/pos/p/<id>, ...
+        const [kind, name] = key === 'pos' || key.startsWith('pos/') ? ['tab', 'pos'] : ROUTES[key] || ROUTES[''];
         if (kind === 'tab') { S.tab = name; S.page = null; } else S.page = name;
         if (prev === 'fire' && S.page !== 'fire') saveCalc();
         if (S.page === 'settings' && prev !== 'settings') S.cfg = null;
@@ -533,13 +535,13 @@
 
     // ---------- kerangka utama ----------
 
-    const TABS = [['home', 'Beranda', 'home', ''], ['add', 'Catat', 'add', 'catat'], ['split', 'Bagi uang', 'pie', 'bagi'], ['progress', 'Progres', 'chart', 'progres'], ['app', 'Akun', 'user', 'akun']];
+    const TABS = [['home', 'Beranda', 'home', ''], ['pos', 'Pos', 'money', 'pos'], ['add', 'Catat', 'add', 'catat'], ['split', 'Bagi uang', 'pie', 'bagi'], ['progress', 'Progres', 'chart', 'progres'], ['app', 'Akun', 'user', 'akun']];
 
     function shell(v) {
-        const body = { home: homeScreen, add: addScreen, split: splitScreen, progress: progressScreen, app: accountScreen }[S.tab](v);
+        const body = { home: homeScreen, pos: () => '<div id="pos-root" class="pos-root"></div>', add: addScreen, split: splitScreen, progress: progressScreen, app: accountScreen }[S.tab](v);
         return `<div class="shell"><nav class="nav" aria-label="Menu"><div class="brand"><img src="${CFG.assets}/logo.svg" alt="" width="32" height="32">Roadmap</div>${TABS.map(([t, label, icon, route]) =>
             `<button class="${S.tab === t ? 'on' : ''}" data-act="go" data-arg="${route}"${S.tab === t ? ' aria-current="page"' : ''}><span class="pill">${ic(icon)}</span>${label}</button>`).join('')}${deployInfo()}</nav>
-            <main class="content ${S.tab === 'home' ? 'gap16' : ''}">${body}</main></div>${snackHtml()}${sheetHtml(v)}`;
+            <main class="content ${S.tab === 'home' ? 'gap16' : ''}${S.tab === 'pos' ? ' wide' : ''}">${body}</main></div>${snackHtml()}${sheetHtml(v)}`;
     }
 
     function deployInfo() {
@@ -1161,6 +1163,8 @@
         const y = window.scrollY;
         const key = db.token ? (S.page || S.tab) : 'login';
         $app.innerHTML = screen();
+        const posRoot = document.getElementById('pos-root');
+        if (posRoot && window.RoadmapPos) window.RoadmapPos.mount(posRoot);
         const el = focusId && document.getElementById(focusId);
         if (el) {
             el.focus({ preventScroll: true });
@@ -1176,7 +1180,7 @@
 
     // Saat sinkron berjalan, jangan ganggu isian yang sedang diketik di layar rencana atau lembar.
     function softRender() {
-        if (S.page === 'settings' || S.page === 'fire' || S.sheet || document.getElementById('apk-file')?.files.length) return;
+        if (S.page === 'settings' || S.page === 'fire' || (S.tab === 'pos' && !S.page) || S.sheet || document.getElementById('apk-file')?.files.length) return;
         render();
     }
 

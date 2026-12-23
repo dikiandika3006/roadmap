@@ -1,0 +1,114 @@
+/* Menu Pos di web utama (#/pos). Semua aturan dibatasi di .pos-root supaya tidak mengubah app.css. */
+:root { --ink: #10233C; --bg: #F2F5F9; --card: #fff; --blue: #1C4FA0; --blue-dark: #12356E; --blue-soft: #DCE9FB; --amber: #F2A81D; --amber-soft: #FFE9BF; --amber-ink: #5A3A00; --teal: #2F9E8F; --teal-soft: #D8F0EC; --muted: #52647C; --line: #DDE4ED; --track: #E3E9F1; --red: #B3261E; --red-soft: #FBE3E1; --purple: #7A5BC4; --purple-soft: #E9E2F7; --on-ink: #B9C7DA; }
+.pos-root .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.pos-root .head h1 { font-size: 24px; line-height: 30px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
+.pos-root .head .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.pos-root .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pos-root .grow { flex: 1; }
+.pos-root .muted { color: var(--muted); }
+.pos-root .red { color: var(--red); }
+.pos-root .teal { color: var(--teal); }
+.pos-root .small { font-size: 12px; line-height: 16px; }
+.pos-root .strong { font-weight: 700; }
+.pos-root .right { text-align: right; }
+.pos-root .nowrap { white-space: nowrap; }
+.pos-root .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.pos-root .card h2 { font-size: 16px; font-weight: 700; margin: 0 0 12px; }
+.pos-root .grid { display: grid; gap: 14px; }
+.pos-root .kpis { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 22px; }
+.pos-root .kpi .label { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.pos-root .kpi .value { font-size: 24px; line-height: 32px; font-weight: 800; margin-top: 4px; letter-spacing: -.01em; }
+.pos-root .kpi .note { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.pos-root .section { margin: 26px 0 10px; display: flex; align-items: baseline; gap: 10px; }
+.pos-root .section h2 { font-size: 16px; font-weight: 800; margin: 0; }
+.pos-root .poscards { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.pos-root .poscard { cursor: pointer; transition: box-shadow .15s, border-color .15s; display: flex; flex-direction: column; gap: 8px; }
+.pos-root .poscard:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(16,35,60,.08); }
+.pos-root .poscard .top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+.pos-root .poscard .name { font-weight: 700; font-size: 15px; }
+.pos-root .poscard .bal { font-size: 20px; font-weight: 800; }
+.pos-root .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.pos-root .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.pos-root .tag.bulanan { background: var(--blue-soft); color: var(--blue-dark); }
+.pos-root .tag.tahunan { background: var(--purple-soft); color: var(--purple); }
+.pos-root .tag.tujuan { background: var(--amber-soft); color: var(--amber-ink); }
+.pos-root .tag.hutang { background: var(--red-soft); color: var(--red); }
+.pos-root .tag.darurat { background: var(--teal-soft); color: #1B6E62; }
+.pos-root .tag.investasi { background: #E2F3E5; color: #2E7D32; }
+.pos-root .tag.off { background: var(--track); color: var(--muted); }
+.pos-root .bar { height: 8px; background: var(--track); border-radius: 99px; overflow: hidden; }
+.pos-root .bar > i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
+.pos-root .bar.teal > i { background: var(--teal); }
+.pos-root .bar.red > i { background: var(--red); }
+.pos-root .bar.amber > i { background: var(--amber); }
+.pos-root .bar.big { height: 12px; }
+.pos-root .pb { text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pos-root .pb:hover { border-color: var(--blue); }
+.pos-root .pb.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.pos-root .pb.primary:hover { background: var(--blue-dark); }
+.pos-root .pb.danger { color: var(--red); }
+.pos-root .pb.danger:hover { border-color: var(--red); }
+.pos-root .pb.sm { padding: 4px 10px; font-size: 12px; border-radius: 8px; }
+.pos-root .pb.link { border: 0; background: none; color: var(--blue); padding: 4px 6px; }
+.pos-root .pb:disabled { opacity: .5; cursor: default; }
+.pos-root .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.pos-root table { width: 100%; border-collapse: collapse; }
+.pos-root th, .pos-root td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.pos-root th { font-size: 12px; color: var(--muted); font-weight: 700; background: #F7F9FC; position: sticky; top: 0; white-space: nowrap; }
+.pos-root tr:last-child td { border-bottom: 0; }
+.pos-root td.num, .pos-root th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pos-root tbody tr:hover td { background: #FAFCFF; }
+.pos-root tr.total td { font-weight: 800; background: #F7F9FC; }
+.pos-root tr.grouprow td { background: #F2F5F9; font-weight: 700; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.pos-root table.plan td, .pos-root table.plan th { padding: 7px 10px; font-size: 13px; }
+.pos-root table.plan td:first-child, .pos-root table.plan th:first-child { position: sticky; left: 0; background: #fff; z-index: 1; min-width: 200px; }
+.pos-root table.plan th:first-child { background: #F7F9FC; z-index: 2; }
+.pos-root td.zero { color: #B5C0CF; }
+.pos-root label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.pos-root input.i, .pos-root select.i, .pos-root textarea.i { border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 500; min-width: 0; }
+.pos-root input.i:focus, .pos-root select.i:focus, .pos-root textarea.i:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px var(--blue-soft); }
+.pos-root input.money { text-align: right; font-variant-numeric: tabular-nums; }
+.pos-root .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.pos-root .hint { font-size: 12px; color: var(--muted); font-weight: 500; }
+.pos-root .err { color: var(--red); font-size: 12px; }
+.pos-root .modal-bg { position: fixed; inset: 0; background: rgba(16,35,60,.45); display: flex; align-items: flex-start; justify-content: center; padding: 6vh 16px; z-index: 50; overflow-y: auto; }
+.pos-root .modal { background: #fff; border-radius: 16px; width: min(720px, 100%); padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.pos-root .modal h2 { margin: 0 0 14px; font-size: 18px; font-weight: 800; }
+.pos-root .modal .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.pos-root .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+.pos-root .empty h2 { color: var(--ink); }
+.pos-root .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px; z-index: 60; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.pos-root .status { font-size: 12px; }
+.pos-root .two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+.pos-root .stat { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.pos-root .stat:last-child { border-bottom: 0; }
+.pos-root .stat span:first-child { color: var(--muted); }
+.pos-root .stat span:last-child { font-weight: 700; text-align: right; }
+.pos-root svg.chart { width: 100%; height: auto; display: block; margin-top: 8px; }
+.pos-root .alloc-sum { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 14px 18px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; border-radius: 0 0 14px 14px; }
+.pos-root .alloc-sum .v { font-size: 18px; font-weight: 800; }
+.pos-root .pill-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.pos-root .pill-filter button { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 5px 12px; font-size: 12px; font-weight: 600; }
+.pos-root .pill-filter button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media (max-width: 900px) {
+    .pos-root .two {grid-template-columns: 1fr; }
+}
+
+/* kerangka di dalam app.js */
+.content.wide { max-width: none; padding-left: 28px; padding-right: 28px; }
+.pos-root { font-size: 14px; line-height: 20px; }
+.pos-root a { color: var(--blue); }
+.pos-root button { cursor: pointer; font: inherit; }
+.pos-root .subnav { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin: 8px 0 20px; }
+.pos-root .subnav a { text-decoration: none; color: var(--muted); font-weight: 600; padding: 10px 14px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.pos-root .subnav a:hover { color: var(--ink); }
+.pos-root .subnav a.on { color: var(--blue); border-bottom-color: var(--blue); }
+@media (max-width: 900px) { .content.wide { padding-left: 14px; padding-right: 14px; } }
+.pos-root .pb.link.danger { color: var(--red); }
+.pos-root .toast { display: flex; align-items: center; gap: 12px; }
+.pos-root .toast .undo { color: var(--amber); font-weight: 700; padding: 0 4px; }
+.pos-root .steps { display: flex; gap: 10px; flex-wrap: wrap; margin: -6px 0 16px; }
+.pos-root .steps span { background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px 6px 6px; font-size: 13px; display: inline-flex; align-items: center; gap: 8px; }
+.pos-root .steps b { background: var(--blue); color: #fff; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+.pos-root tr.sel td { background: var(--blue-soft); }
+.pos-root tr.unassigned td { background: #FFF8E8; }
